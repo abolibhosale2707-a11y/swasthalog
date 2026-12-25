@@ -1,0 +1,9 @@
+{
+  "name": "SwasthaLog Voice Planner",
+  "short_name": "SwasthaLog",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#141627",
+  "theme_color": "#ff7e5f",
+  "description": "Animated wellness daily planner with Marathi/Hindi/English voice logging."
+}

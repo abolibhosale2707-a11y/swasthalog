@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SwasthaLog — Voice Daily Wellness & Planner</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="theme-color" content="#ff7e5f" />
+</head>
+<body>
+  <!-- Animated Parallax Sunrise / Mountains / Running Visualization -->
+  <div class="scene-wrapper" aria-hidden="true">
+    <svg class="scene-svg" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1d2b64" />
+          <stop offset="45%" stop-color="#ff7e5f" />
+          <stop offset="100%" stop-color="#feb47b" />
+        </linearGradient>
+        <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff7b2" stop-opacity="1" />
+          <stop offset="55%" stop-color="#ffd166" stop-opacity="0.85" />
+          <stop offset="100%" stop-color="#ff7e5f" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <rect width="1440" height="520" fill="url(#skyGrad)" />
+      <circle class="sun-halo" cx="1080" cy="145" r="145" fill="url(#sunGlow)" />
+      <circle class="sun-core" cx="1080" cy="145" r="56" fill="#fff3a1" />
+
+      <!-- Far mountains -->
+      <path class="mountains-back" d="M0 360 L210 210 L420 330 L680 175 L940 315 L1210 195 L1440 310 L1440 520 L0 520 Z" fill="#4b3f72" opacity="0.55" />
+      <!-- Near mountains -->
+      <path class="mountains-front" d="M0 400 L290 265 L560 390 L860 250 L1150 375 L1440 285 L1440 520 L0 520 Z" fill="#252440" opacity="0.82" />
+      <!-- Trail -->
+      <path d="M0 455 Q 720 420 1440 468 L1440 520 L0 520 Z" fill="#181829" />
+
+      <!-- Animated Runner Silhouette -->
+      <g class="runner-group" transform="translate(220, 378)">
+        <circle cx="0" cy="-42" r="11" fill="#fff7d6" />
+        <path class="runner-torso" d="M-2 -30 L12 -4 L34 18" stroke="#fff7d6" stroke-width="7" stroke-linecap="round" fill="none" />
+        <path class="runner-arm-front" d="M5 -22 L28 -10 L38 -20" stroke="#ffd166" stroke-width="6" stroke-linecap="round" fill="none" />
+        <path class="runner-arm-back" d="M3 -22 L-18 -8 L-28 -18" stroke="#ffd166" stroke-width="6" stroke-linecap="round" fill="none" />
+        <path class="runner-leg-front" d="M12 -4 L32 14 L22 38" stroke="#fff7d6" stroke-width="7" stroke-linecap="round" fill="none" />
+        <path class="runner-leg-back" d="M12 -4 L-14 14 L-32 6" stroke="#fff7d6" stroke-width="7" stroke-linecap="round" fill="none" />
+      </g>
+    </svg>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar glass">
+      <div>
+        <h1>SwasthaLog <span class="badge">Voice Planner</span></h1>
+        <p id="dateDisplay" class="muted"></p>
+      </div>
+      <div class="controls-row">
+        <select id="langSelect" aria-label="Voice Language">
+          <option value="mr-IN">मराठी (mr-IN)</option>
+          <option value="hi-IN">हिन्दी (hi-IN)</option>
+          <option value="en-IN">English (en-IN)</option>
+        </select>
+        <button id="voiceBtn" class="btn-voice" type="button">🎤 Voice Log</button>
+      </div>
+    </header>
+
+    <!-- Voice Assistant Banner -->
+    <section class="voice-card glass">
+      <div class="voice-header">
+        <strong>Voice Assistant (Type न करता बोला)</strong>
+        <span id="voiceStatus" class="status-pill">Ready</span>
+      </div>
+      <p id="transcriptBox" class="transcript">
+        उदा. "मी 2 ग्लास पाणी पिलं", "30 मिनिटे चालले", "पोहे खाल्ले 250 कॅलरीज", "उद्या सकाळी 6 चा अलार्म लाव", "पुण्याला ट्रॅव्हल"
+      </p>
+      <div class="voice-actions">
+        <input id="manualCommandInput" type="text" placeholder="किंवा इथे command टाइप करा / test करा..." />
+        <button id="parseBtn" class="btn-secondary" type="button">Log Entry</button>
+      </div>
+    </section>
+
+    <main class="grid-layout">
+      <!-- 1. Food, Health, Water, Calories Section -->
+      <section class="panel glass">
+        <h2>🥗 Food, Health, Water & Calories</h2>
+        <div class="metrics-grid">
+          <div class="metric-tile">
+            <span class="label">Water</span>
+            <strong id="waterVal">0 ml</strong>
+            <div class="mini-actions">
+              <button onclick="adjustMetric('water', 250)">+250ml</button>
+              <button onclick="adjustMetric('water', 500)">+500ml</button>
+            </div>
+          </div>
+          <div class="metric-tile">
+            <span class="label">Calories</span>
+            <strong id="calVal">0 kcal</strong>
+            <div class="mini-actions">
+              <button onclick="adjustMetric('calories', 200)">+200</button>
+              <button onclick="adjustMetric('calories', 500)">+500</button>
+            </div>
+          </div>
+          <div class="metric-tile">
+            <span class="label">Steps / Walk</span>
+            <strong id="stepsVal">0</strong>
+            <div class="mini-actions">
+              <button onclick="adjustMetric('steps', 1000)">+1k</button>
+              <button onclick="adjustMetric('steps', 3000)">+3k</button>
+            </div>
+          </div>
+          <div class="metric-tile">
+            <span class="label">Health Status</span>
+            <strong id="healthVal">Active</strong>
+            <div class="mini-actions">
+              <button onclick="setHealth('Energized')">⚡</button>
+              <button onclick="setHealth('Rested')">😌</button>
+            </div>
+          </div>
+        </div>
+        <ul id="healthLogList" class="log-list"></ul>
+      </section>
+
+      <!-- 2. Daily Tasks Section -->
+      <section class="panel glass">
+        <h2>📋 आजची कामे (Daily Tasks)</h2>
+        <div class="inline-form">
+          <input id="taskInput" type="text" placeholder="नवीन काम जोडा..." />
+          <button id="addTaskBtn" class="btn-primary" type="button">Add</button>
+        </div>
+        <ul id="taskList" class="log-list"></ul>
+      </section>
+
+      <!-- 3. Basic Needs: Wake-up, Sleep, Alarms & Reminders -->
+      <section class="panel glass">
+        <h2>⏰ Basic Needs, Alarms & Reminders</h2>
+        <div class="alarms-grid">
+          <label>
+            उठण्याची वेळ (Wake)
+            <input type="time" id="wakeTime" value="06:00" />
+          </label>
+          <label>
+            झोपण्याची वेळ (Sleep)
+            <input type="time" id="sleepTime" value="22:30" />
+          </label>
+        </div>
+        <div class="inline-form">
+          <input id="reminderText" type="text" placeholder="Reminder (e.g. Medicine / Stretch)" />
+          <input id="reminderTime" type="time" value="16:00" />
+          <button id="addReminderBtn" class="btn-primary" type="button">Set</button>
+        </div>
+        <ul id="reminderList" class="log-list"></ul>
+      </section>
+
+      <!-- 4. Travel Section -->
+      <section class="panel glass">
+        <h2>🧭 Travel Plans</h2>
+        <div class="inline-form">
+          <input id="travelDest" type="text" placeholder="ठिकाण (e.g. Lonavala, Goa)" />
+          <input id="travelDate" type="date" />
+          <button id="addTravelBtn" class="btn-primary" type="button">Plan</button>
+        </div>
+        <ul id="travelList" class="log-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
